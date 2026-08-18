@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SLA Help Desk</title>
+    <meta
+      name="description"
+      content="Aplikasi SLA Help Desk profesional berbasis Google Sheets, Apps Script, Cloudflare Worker, dan GitHub Pages."
+    />
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+  </head>
+  <body>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <section id="authView" class="auth-shell">
+      <div class="auth-panel">
+        <div class="brand-row">
+          <div class="brand-mark">S</div>
+          <div>
+            <p class="eyebrow">SLA Help Desk</p>
+            <h1>Service desk yang rapi, cepat, dan terukur.</h1>
+          </div>
+        </div>
+
+        <form id="loginForm" class="login-form">
+          <label>
+            Email
+            <input id="loginEmail" name="email" type="email" autocomplete="email" placeholder="admin@sla.local" required />
+          </label>
+          <label>
+            Password
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required />
+          </label>
+          <button class="primary-btn full-width" type="submit">
+            <i data-lucide="log-in"></i>
+            Masuk
+          </button>
+        </form>
+
+        <div id="demoPanel" class="demo-panel" hidden>
+          <p>Mode demo aktif</p>
+          <div class="demo-actions">
+            <button type="button" class="ghost-btn" data-demo-email="admin@sla.local">Admin</button>
+            <button type="button" class="ghost-btn" data-demo-email="agent.l1@sla.local">Agent L1</button>
+            <button type="button" class="ghost-btn" data-demo-email="requester@sla.local">Requester</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="auth-visual" aria-hidden="true">
+        <div class="signal-board">
+          <div class="signal-header">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="signal-grid">
+            <div class="signal-card critical">
+              <strong>02</strong>
+              <span>Critical</span>
+            </div>
+            <div class="signal-card amber">
+              <strong>07</strong>
+              <span>At Risk</span>
+            </div>
+            <div class="signal-card teal">
+              <strong>94%</strong>
+              <span>SLA Met</span>
+            </div>
+            <div class="signal-card blue">
+              <strong>18m</strong>
+              <span>Avg Response</span>
+            </div>
+          </div>
+          <div class="timeline">
+            <span style="--w: 82%"></span>
+            <span style="--w: 58%"></span>
+            <span style="--w: 74%"></span>
+            <span style="--w: 43%"></span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="appView" class="app-shell" hidden>
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-mark">S</div>
+          <div>
+            <strong>SLA Desk</strong>
+            <span>Help Desk</span>
+          </div>
+        </div>
+
+        <nav id="navItems" class="nav-items" aria-label="Navigasi utama"></nav>
+
+        <div class="sidebar-footer">
+          <div id="currentUserCard" class="user-card"></div>
+          <button id="logoutBtn" type="button" class="quiet-btn">
+            <i data-lucide="log-out"></i>
+            Keluar
+          </button>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div>
+            <p id="topbarMeta" class="eyebrow">Operasional</p>
+            <h2 id="pageTitle">Dashboard</h2>
+          </div>
+          <div class="topbar-actions">
+            <button id="refreshBtn" type="button" class="icon-btn" title="Refresh data" aria-label="Refresh data">
+              <i data-lucide="refresh-cw"></i>
+            </button>
+            <button id="quickCreateBtn" type="button" class="primary-btn">
+              <i data-lucide="plus"></i>
+              Tiket Baru
+            </button>
+          </div>
+        </header>
+
+        <main id="mainContent" class="content" tabindex="-1"></main>
+      </div>
+    </section>
+
+    <div id="modalLayer" class="modal-layer" hidden>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+          <div>
+            <p id="modalMeta" class="eyebrow"></p>
+            <h3 id="modalTitle"></h3>
+          </div>
+          <button id="closeModalBtn" type="button" class="icon-btn" title="Tutup" aria-label="Tutup">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div id="modalBody" class="modal-body"></div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="./assets/js/config.js"></script>
+    <script src="./assets/js/app.js"></script>
+  </body>
+</html>

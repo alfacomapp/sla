@@ -1,0 +1,10 @@
+name = "sla-helpdesk-proxy"
+main = "worker.js"
+compatibility_date = "2026-08-17"
+
+[vars]
+CORS_ALLOWED_ORIGIN = "https://your-github-username.github.io"
+
+# Set these as encrypted secrets in Cloudflare, not in this file:
+# wrangler secret put APPS_SCRIPT_URL
+# wrangler secret put APPS_SCRIPT_TOKEN
